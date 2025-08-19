@@ -1,2 +1,3 @@
-module calculator_modified
+module LV3
+
 go 1.24.6
