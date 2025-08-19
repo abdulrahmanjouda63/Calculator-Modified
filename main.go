@@ -1,13 +1,15 @@
 package main
 
-import (
-    "bufio"
-    "os"
-
-    "calculator_modified/calculator"
+import(
+	"LV3/calculator"
+    "LV3/history"
+    "LV3/registry"
+    "LV3/ui"
 )
-
 func main() {
-    reader := bufio.NewReader(os.Stdin)
-    calculator.StartMenu(reader)
+	registry := registry.NewOperationRegistry()
+    calc := calculator.NewCalculator(registry)
+    history := history.NewHistoryManager()
+    ui := ui.NewUserInterface(calc, history)
+    ui.Run()
 }
